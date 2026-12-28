@@ -1,0 +1,14 @@
+[Unit]
+Description=Combine a wired link and a phone USB tether (weighted multipath default route)
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+ExecStart=/usr/local/bin/net-combine
+ExecStopPost=/usr/local/bin/net-combine cleanup
+Restart=on-failure
+RestartPreventExitStatus=78
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,27 @@
+# /etc/net-combine.conf
+# Every line is optional. Values shown are the defaults.
+# Restart after a change: sudo systemctl restart net-combine
+
+# Main link, for example enp10s0 or wlan0. Empty = the non-phone link with the best default route.
+# Set it by name if a VPN is your default route.
+#PRIMARY=""
+
+# Split of new TCP connections. Set these close to the speed ratio of the two links.
+#W_PRIMARY=3
+#W_TETHER=2
+
+# 1 = all UDP (games, voice and video calls) stays on the main link. 0 = spread UDP too.
+#UDP_ON_PRIMARY=1
+
+# Kernel drivers that mark a phone tether. rndis_host = Android, ipheth = iPhone.
+# If you add one, add it to the profile too:
+#   nmcli connection modify "Phone tether" match.driver "rndis_host,ipheth,<new>"
+#TETHER_DRIVERS="rndis_host ipheth"
+
+# NetworkManager profile that net-combine-game switches on and off.
+#TETHER_PROFILE="Phone tether"
+
+# Page fetched through each link to check it has internet.
+# The page must return exactly PROBE_EXPECT.
+#PROBE_URL=http://fedoraproject.org/static/hotspot.txt
+#PROBE_EXPECT=OK

@@ -1,0 +1,42 @@
+#!/bin/bash
+# Game mode: switch the phone link off so every connection uses the main link.
+# It stays off across replugs and reboots until game mode is turned off again.
+# Usage: net-combine-game on|off|toggle|status
+
+TETHER_PROFILE="Phone tether"
+[ -r /etc/net-combine.conf ] && . /etc/net-combine.conf
+
+say() {
+  echo "$1"
+  command -v notify-send >/dev/null && notify-send -a net-combine -i input-gaming "net-combine" "$1" 2>/dev/null
+  return 0
+}
+
+auto=$(nmcli -g connection.autoconnect connection show "$TETHER_PROFILE" 2>/dev/null) || {
+  echo "NetworkManager profile '$TETHER_PROFILE' not found. Run install.sh or set TETHER_PROFILE in /etc/net-combine.conf." >&2
+  exit 1
+}
+[ "$auto" = no ] && state=on || state=off
+
+cmd=${1:-toggle}
+if [ "$cmd" = toggle ]; then [ "$state" = on ] && cmd=off || cmd=on; fi
+
+case "$cmd" in
+  on)
+    nmcli connection modify "$TETHER_PROFILE" connection.autoconnect no || { say "Could not change the phone profile."; exit 1; }
+    nmcli connection down "$TETHER_PROFILE" >/dev/null 2>&1
+    say "Game mode on. Phone link is off, everything uses the main link."
+    ;;
+  off)
+    nmcli connection modify "$TETHER_PROFILE" connection.autoconnect yes || { say "Could not change the phone profile."; exit 1; }
+    nmcli connection up "$TETHER_PROFILE" >/dev/null 2>&1
+    say "Game mode off. Phone link is used again when it is plugged in."
+    ;;
+  status)
+    echo "game mode: $state"
+    ;;
+  *)
+    echo "Usage: net-combine-game on|off|toggle|status" >&2
+    exit 2
+    ;;
+esac

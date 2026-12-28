@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Game Mode (phone link on/off)
+Comment=Toggle net-combine game mode: phone link off, everything on the main link
+Exec=/usr/local/bin/net-combine-game toggle
+Icon=input-gaming
+Terminal=false
+Categories=Network;Settings;
+Keywords=game;network;tether;hotspot;
