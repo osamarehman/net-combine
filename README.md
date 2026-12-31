@@ -99,6 +99,10 @@ IPv6 is off on the phone profile. If the main link has no IPv6 and the phone doe
 sudo ./uninstall.sh
 ```
 
+## Who built this
+
+I'm Usama Rehman, an independent systems and AI engineer. I build custom CRMs, AI phone agents and coded automations, deploy each one on its own server and stay on to run it. If you need a system built for your business, [start a project](https://www.usamarehman.dev/#contact).
+
 ## License
 
 MIT
